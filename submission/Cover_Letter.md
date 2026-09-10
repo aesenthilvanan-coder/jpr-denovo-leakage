@@ -5,7 +5,7 @@ fontsize: 11pt
 
 Aaryan Senthilvanan
 Independent Researcher
-E-mail: [corresponding-author e-mail]
+E-mail: aesenthilvanan@gmail.com
 
 9 September 2026
 

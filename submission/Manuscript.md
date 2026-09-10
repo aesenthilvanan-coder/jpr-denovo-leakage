@@ -13,7 +13,7 @@ colorlinks: true
 
 ^1^ Independent Researcher
 
-\* Corresponding author. E-mail: [corresponding-author e-mail]. ORCID: [ORCID iD]
+\* Corresponding author. E-mail: aesenthilvanan@gmail.com. ORCID: [ORCID iD]
 
 **Submitted as a Technical Note to the *Journal of Proteome Research*, Software Tools and Resources 2027 special issue.**
 
