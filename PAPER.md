@@ -15,7 +15,7 @@ colorlinks: true
 
 \* Corresponding author. E-mail: [corresponding-author e-mail]. ORCID: [ORCID iD]
 
-**Submitted as an Article to the *Journal of Proteome Research*, Software Tools and Resources 2027 special issue.**
+**Submitted as a Technical Note to the *Journal of Proteome Research*, Software Tools and Resources 2027 special issue.**
 
 ---
 
@@ -28,28 +28,23 @@ residual leakage directly from UniProt reference proteomes: under the benchmark'
 leave-one-species-out design, every tryptic peptide (>= 9 aa) of each held-out species is
 classified by its minimum homology distance to the tryptic peptidome of the other eight
 species (exact match, Levenshtein distance <= 2, shared 7-mer). Pooled across the nine folds
-(5,212,665 held-out peptides), **at least 78.2 %** (95 % CI 78.1–78.2 %) of held-out
-peptides have a homologous training peptide and **13.6 %** are exact matches; **at most
-21.8 %** are homologically distant. Leakage is strongly phylogeny-dependent for the
-*exact*-match class: *Homo sapiens* held out against a corpus that includes *Mus musculus*
-has 29.4 % exact matches (87.8 % any-homology), driven almost entirely by human-mouse
-orthology, versus < 0.3 % exact for the four evolutionarily isolated species. Homology
-leakage itself is pervasive regardless of phylogeny: even an archaeon (*Methanosarcina
-mazei*) held out against eight bacterial/eukaryotic species has 75.2 % of its tryptic
-peptidome homologous to them, and the least-leaking species (*Solanum lycopersicum*,
-tomato) still only reaches 33.0 % distant. Exact-peptide-disjoint splitting removes none of
-this. The homology-distant set is depleted of conserved housekeeping machinery
-(spliceosome, RNA polymerase II, cytoskeleton) and enriched for fast-evolving,
-lineage-specific proteins (defensins, filaggrin, AHNAK, KI-67; two-proportion tests,
-BH-FDR < 0.01). I release (i) a homology-decontamination tool that regenerates a "distant"
-evaluation set against any training corpus, (ii) the decontaminated nine-species peptide
-lists, and (iii) a retraining-free recalibration-and-abstention wrapper for de novo
-confidence scores with an entrapment-verifiable error-control design. The structural census
-alone shows that current de novo accuracy figures are reported on evaluation sets whose
-peptide content is, in large part, reachable by homology from training data, and it
-provides the resources needed to report honest, decontaminated numbers. A companion
-model-side analysis that re-derives leakage-corrected accuracy and calibration for public
-pretrained de novo models is specified and pre-registered as a planned extension
+(5,212,665 held-out peptides), at least 78.2 % (95 % CI 78.1–78.2 %) of held-out peptides
+have a homologous training peptide and 13.6 % are exact matches; at most 21.8 % are
+homologically distant. Exact-match leakage is phylogeny-driven — *Homo sapiens* held out
+against a corpus containing *Mus musculus* reaches 29.4 % exact and 87.8 % any-homology,
+versus < 0.3 % exact for evolutionarily isolated species — whereas homology leakage is
+pervasive regardless of phylogeny, exceeding 67 % of the tryptic peptidome for every
+species (an archaeon held out against eight bacterial/eukaryotic species still reaches
+75.2 %). Exact-peptide-disjoint splitting removes none of this. The homology-distant set is
+depleted of the conserved housekeeping core (spliceosome, RNA polymerase II, cytoskeleton)
+and enriched for fast-evolving, lineage-specific proteins (defensins, filaggrin, AHNAK,
+KI-67; two-proportion tests, BH-FDR < 0.01). I release a homology-decontamination tool that
+regenerates a "distant" evaluation set against any training corpus, the decontaminated
+nine-species peptide lists, and a retraining-free recalibration-and-abstention wrapper for
+de novo confidence scores with an entrapment-verifiable error-control design, so that de
+novo evaluations can report an honest decontaminated accuracy alongside the standard one. A
+companion model-side analysis that re-derives leakage-corrected accuracy and calibration
+for public pretrained de novo models is specified and pre-registered as a planned extension
 (§4.5).
 
 **Keywords:** de novo peptide sequencing; deep learning; benchmark; data leakage; sequence
