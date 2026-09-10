@@ -1,0 +1,29 @@
+# Recalibration + abstention config (scripts/40_run_calibration.py, GPU-host outputs
+# consumed but calibration itself is CPU).
+
+seed: 20260907
+n_boot: 10000
+
+recalibrator:
+  backends: [platt, isotonic, gbm]
+  gbm_features:
+    - native_score
+    - peptide_length
+    - precursor_charge
+    - frag_explained_frac
+    - abs_ppm_error
+    - spec_sim              # predicted-vs-observed spectrum similarity (fast fragment model)
+  # NO ground-truth-derived features
+  training_split: species_disjoint      # fit on a subset of species, test on held-out species
+  train_species: [human, mouse, bsubtilis, tomato, honeybee]
+  test_species:  [yeast, mmazei, celegans, ecoli]
+
+abstention:
+  target_error_rates: [0.05, 0.10]
+  comparators: [native_threshold, casanovo_product_rule, winnow_zeroshot]
+
+entrapment:
+  method: combined            # Wen et al. 2025 / FDRBench
+  ratio: 1.0                  # |entrapment| / |target|
+  entrapment_source: foreign_proteome    # + shuffled-sequence variant as a check
+  validate_against: proteometools_synthetic   # Q6: estimated vs true FDR, slope~1 intercept~0

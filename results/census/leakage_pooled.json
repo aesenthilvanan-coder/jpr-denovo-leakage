@@ -1,0 +1,39 @@
+{
+  "folds": [
+    "bsubtilis",
+    "celegans",
+    "ecoli",
+    "honeybee",
+    "human",
+    "mmazei",
+    "mouse",
+    "tomato",
+    "yeast"
+  ],
+  "n_folds": 9,
+  "total_test_peptides": 5212665,
+  "leak_rate_fast_lower_bound": 0.7816552569558949,
+  "leak_rate_lb_ci95": [
+    0.7812981182566491,
+    0.7820116747257929
+  ],
+  "distant_rate_fast_upper_bound": 0.2183447430441051,
+  "distant_rate_ub_ci95": [
+    0.21799419713984294,
+    0.21869584303139025
+  ],
+  "identical_rate": 0.13599511957894858,
+  "identical_rate_ci95": [
+    0.13570118646133614,
+    0.13628774498156832
+  ],
+  "fast_pass_class_frac": {
+    "identical": 0.13599511957894858,
+    "edit<=1": 0.0,
+    "edit<=2": 0.0,
+    "kmer": 0.6456601373769464,
+    "cluster": 0.0,
+    "distant": 0.2183447430441051
+  },
+  "note": "cls composition is the fast pass: `kmer` is not split into edit<=1/edit<=2 here (needs the subclassify refinement in scripts/20). `cluster` folded into `distant`. leak rate is a lower bound."
+}

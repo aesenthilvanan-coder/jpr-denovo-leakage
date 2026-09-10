@@ -1,0 +1,72 @@
+{
+  "assembled_from": "per_peptide parquets",
+  "species_meta": {
+    "human": {
+      "n_test": 1180440,
+      "leak_rate": 0.8779099318898038,
+      "distant_rate": 0.1220900681101962,
+      "identical_rate": 0.29424113042594285
+    },
+    "mouse": {
+      "n_test": 1039808,
+      "leak_rate": 0.8999392195482243,
+      "distant_rate": 0.10006078045177572,
+      "identical_rate": 0.3338087416138364
+    },
+    "yeast": {
+      "n_test": 317688,
+      "leak_rate": 0.735935886782,
+      "distant_rate": 0.26406411321800005,
+      "identical_rate": 0.002946286923018811
+    },
+    "bsubtilis": {
+      "n_test": 137325,
+      "leak_rate": 0.745188421627526,
+      "distant_rate": 0.25481157837247403,
+      "identical_rate": 0.0016602949208083014
+    },
+    "mmazei": {
+      "n_test": 113109,
+      "leak_rate": 0.7518057802650541,
+      "distant_rate": 0.24819421973494593,
+      "identical_rate": 0.0007514875032048732
+    },
+    "tomato": {
+      "n_test": 1315651,
+      "leak_rate": 0.6700895602253181,
+      "distant_rate": 0.3299104397746819,
+      "identical_rate": 0.0013620633435462747
+    },
+    "honeybee": {
+      "n_test": 702274,
+      "leak_rate": 0.7194585019522295,
+      "distant_rate": 0.2805414980477705,
+      "identical_rate": 0.011931240512962177
+    },
+    "celegans": {
+      "n_test": 264278,
+      "leak_rate": 0.7155798061132596,
+      "distant_rate": 0.2844201938867405,
+      "identical_rate": 0.010647878370503787
+    },
+    "ecoli": {
+      "n_test": 142092,
+      "leak_rate": 0.740949525659432,
+      "distant_rate": 0.2590504743405681,
+      "identical_rate": 0.0016327449821242576
+    }
+  },
+  "engine_config": {
+    "edit_cap": 2,
+    "kmer_k": 7,
+    "q_long": 5,
+    "q_short": 3,
+    "min_len": 9,
+    "max_len": 40,
+    "keep_example_matches": 0,
+    "max_posting": 40000,
+    "subclassify": false
+  },
+  "n_boot": 10000,
+  "bootstrap_seed": 20260907
+}

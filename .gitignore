@@ -1,0 +1,32 @@
+# data (large, reproducible from accessions)
+data/raw/
+data/external/
+data/interim/*.parquet
+data/interim/*.txt
+data/processed/*.parquet
+!data/processed/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+
+# results kept only if small; large parquet ignored
+results/**/*.parquet
+results/inference/
+logs/*.log
+
+# os
+.DS_Store
+
+# regenerable interim peptide maps (scripts/10_digest_proteomes.py, ~30s)
+data/interim/*.pep2prot.tsv
+data/interim/*.peptides.txt
+
+.pytest_cache/
+*.egg-info/
+manuscript/manuscript.filled.md

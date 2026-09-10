@@ -1,0 +1,77 @@
+{
+  "digest_config": {
+    "enzyme": "trypsin",
+    "missed_cleavages": 1,
+    "min_len": 7,
+    "max_len": 40,
+    "excise_nterm_met": true,
+    "keep_only_canonical_aa": true,
+    "reviewed_only": true,
+    "reviewed_fallback_min": 2000
+  },
+  "species": {
+    "human": {
+      "fasta": "data/raw/proteomes/human.fasta",
+      "reviewed_only": true,
+      "n_reviewed_proteins": 20416,
+      "n_peptides_unique": 1391522,
+      "n_source_proteins": 20229
+    },
+    "mouse": {
+      "fasta": "data/raw/proteomes/mouse.fasta",
+      "reviewed_only": true,
+      "n_reviewed_proteins": 17277,
+      "n_peptides_unique": 1226297,
+      "n_source_proteins": 17219
+    },
+    "yeast": {
+      "fasta": "data/raw/proteomes/yeast.fasta",
+      "reviewed_only": true,
+      "n_reviewed_proteins": 6067,
+      "n_peptides_unique": 379073,
+      "n_source_proteins": 5946
+    },
+    "bsubtilis": {
+      "fasta": "data/raw/proteomes/bsubtilis.fasta",
+      "reviewed_only": true,
+      "n_reviewed_proteins": 4191,
+      "n_peptides_unique": 162625,
+      "n_source_proteins": 4182
+    },
+    "mmazei": {
+      "fasta": "data/raw/proteomes/mmazei.fasta",
+      "reviewed_only": false,
+      "n_reviewed_proteins": 500,
+      "n_peptides_unique": 135102,
+      "n_source_proteins": 3288
+    },
+    "tomato": {
+      "fasta": "data/raw/proteomes/tomato.fasta",
+      "reviewed_only": false,
+      "n_reviewed_proteins": 511,
+      "n_peptides_unique": 1543888,
+      "n_source_proteins": 34531
+    },
+    "honeybee": {
+      "fasta": "data/raw/proteomes/honeybee.fasta",
+      "reviewed_only": false,
+      "n_reviewed_proteins": 89,
+      "n_peptides_unique": 843212,
+      "n_source_proteins": 16764
+    },
+    "celegans": {
+      "fasta": "data/raw/proteomes/celegans.fasta",
+      "reviewed_only": true,
+      "n_reviewed_proteins": 4487,
+      "n_peptides_unique": 315461,
+      "n_source_proteins": 4476
+    },
+    "ecoli": {
+      "fasta": "data/raw/proteomes/ecoli.fasta",
+      "reviewed_only": true,
+      "n_reviewed_proteins": 4403,
+      "n_peptides_unique": 164966,
+      "n_source_proteins": 4356
+    }
+  }
+}

@@ -1,0 +1,81 @@
+# De novo models under test (inference only, no retraining).
+# Consumed by scripts/30_run_inference.py on a CUDA GPU host.
+# Each `command` is the model's OWN published CLI; we do not reimplement any sequencer.
+# Fill `checkpoint` with the local path after scripts/00_fetch_data.py downloads weights;
+# record the checkpoint SHA256 and licence in data/external/MODELS.md.
+
+seed: 20260907
+min_models_for_paper: 4
+
+models:
+  - name: casanovo_v4_9species
+    repo: https://github.com/Noble-Lab/casanovo
+    version: "4.x"                      # pin exact tag at download
+    checkpoint: data/external/casanovo_9species.ckpt
+    config: configs/model_configs/casanovo.yaml
+    command: "casanovo sequence {mgf} -o {out} --model {ckpt} --config {cfg}"
+    license: Apache-2.0
+    reported_9species_pep_prec: null    # fill from the paper for the positive control
+
+  - name: casanovo_v4_massivekb
+    repo: https://github.com/Noble-Lab/casanovo
+    version: "4.x"
+    checkpoint: data/external/casanovo_massivekb.ckpt
+    config: configs/model_configs/casanovo.yaml
+    command: "casanovo sequence {mgf} -o {out} --model {ckpt} --config {cfg}"
+    license: Apache-2.0
+    reported_9species_pep_prec: null
+
+  - name: instanovo
+    repo: https://github.com/instadeepai/InstaNovo
+    version: "1.x"
+    checkpoint: data/external/instanovo.ckpt
+    command: "instanovo predict --data-path {mgf} --output-path {out} --model {ckpt}"
+    license: "see repo"
+    reported_9species_pep_prec: null
+
+  - name: pi_primenovo
+    repo: https://github.com/PHOENIXcenter/pi-PrimeNovo
+    version: "1.x"
+    checkpoint: data/external/primenovo.ckpt
+    command: "python -m primenovo.predict --mgf {mgf} --out {out} --ckpt {ckpt}"
+    license: "see repo"
+    reported_9species_pep_prec: null
+
+  - name: contranovo
+    repo: https://github.com/BEAM-Labs/ContraNovo
+    version: "1.x"
+    checkpoint: data/external/contranovo.ckpt
+    command: "python ContraNovo.py --mode=denovo --peak_path={mgf} --output={out} --model={ckpt}"
+    license: "see repo"
+    reported_9species_pep_prec: null
+
+  # optional additions if compute allows
+  - name: pepnet
+    repo: https://github.com/lkytal/PepNet
+    version: "1.x"
+    checkpoint: data/external/pepnet.h5
+    command: "python denovo.py --input {mgf} --output {out} --model {ckpt}"
+    license: "see repo"
+    reported_9species_pep_prec: null
+    optional: true
+
+datasets:
+  - name: nine_species_v2_main
+    mgf: data/raw/benchmark/nine-species-main/{species}.mgf
+    kind: benchmark
+  - name: nine_species_v2_balanced
+    mgf: data/raw/benchmark/nine-species-balanced/{species}.mgf
+    kind: benchmark
+  - name: external_distant_1
+    mgf: data/raw/external/{acc1}.mgf
+    kind: external
+    ground_truth: sage_1pct_fdr
+  - name: external_distant_2
+    mgf: data/raw/external/{acc2}.mgf
+    kind: external
+    ground_truth: sage_1pct_fdr
+  - name: external_immunopeptidome
+    mgf: data/raw/external/{acc_ip}.mgf
+    kind: external
+    ground_truth: sage_1pct_fdr_nonenzymatic

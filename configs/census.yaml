@@ -1,0 +1,68 @@
+# Configuration for the structural homology-leakage census (H1 / Q1, Q3).
+# Reduced-scale real-data run: tryptic peptidomes of UniProt reference proteomes.
+
+run_name: structural_census_v1
+seed: 20260907
+bootstrap_seed: 20260907
+n_boot: 10000
+refine_n: 15000           # per-fold random subsample for full edit-distance sub-classing
+
+digest:
+  enzyme: trypsin           # cleave after K/R, not before P
+  missed_cleavages: 1       # 0-1 MC covers the large majority of identified PSMs
+  min_len: 7
+  max_len: 40
+  excise_nterm_met: true
+  keep_only_canonical_aa: true
+  reviewed_only: true       # UniProt SwissProt (sp|) entries only ...
+  reviewed_fallback_min: 2000   # ... unless a species has fewer reviewed proteins
+
+engine:
+  edit_cap: 2
+  kmer_k: 7                  # primary "shared contiguous k-mer" definition
+  q_long: 5
+  q_short: 3
+  min_len: 9                 # census restricted to peptides >= 9 aa (see Methods:
+                             # completeness of the q=3 disjoint-block filter needs m>=9;
+                             # length-7-8 de novo calls are rarely used downstream)
+  max_len: 40
+
+# Leave-one-species-out: each species in turn is the held-out "test"; the union of the
+# other eight tryptic peptidomes is the "training-corpus proxy".
+species:
+  - human
+  - mouse
+  - yeast
+  - bsubtilis
+  - mmazei
+  - tomato
+  - honeybee
+  - celegans
+  - ecoli
+
+# Sensitivity analyses (Phase 10 / ablation battery)
+ablation:
+  kmer_k: [6, 8, 9]
+  edit_cap: [1, 2]
+  il_distinguished: [false, true]     # re-run with I and L kept distinct
+  mmseqs_min_seq_id: [0.30, 0.40]     # protein-cluster identity threshold
+
+cluster:
+  enabled: false                      # requires mmseqs on PATH; run separately (see
+                                      # scripts/25_cluster_class.py). When disabled, the
+                                      # `cluster` class is folded into `distant`, making
+                                      # the reported leak rate a conservative LOWER bound.
+  min_seq_id: 0.30
+  coverage: 0.80
+  cov_mode: 1
+  threads: 4
+  # to bound memory/time on the M1, cluster a random sample of source proteins when the
+  # union exceeds this many sequences; full run on a larger host removes the cap
+  max_proteins: 120000
+
+paths:
+  proteomes: data/raw/proteomes
+  interim: data/interim
+  results: results/census
+  figures: figures
+  tables: tables
