@@ -7,6 +7,11 @@ geometry: margin=1in
 fontsize: 11pt
 ---
 
+# Supporting Information
+
+*Homology Leakage in Deep De Novo Peptide Sequencing Benchmarks: A Structural Census and a
+Decontaminated, Calibration-Aware Evaluation Resource*
+
 Aaryan Senthilvanan
 
 > Sections tied to the structural census (S2, S4, S5, S6, S7) are populated from

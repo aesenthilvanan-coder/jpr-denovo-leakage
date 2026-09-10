@@ -27,25 +27,19 @@ homology. Using the nine species of the standard multi-species benchmark, I quan
 residual leakage directly from UniProt reference proteomes: under the benchmark's own
 leave-one-species-out design, every tryptic peptide (>= 9 aa) of each held-out species is
 classified by its minimum homology distance to the tryptic peptidome of the other eight
-species (exact match, Levenshtein distance <= 2, shared 7-mer). Pooled across the nine folds
-(5,212,665 held-out peptides), at least 78.2 % (95 % CI 78.1–78.2 %) of held-out peptides
-have a homologous training peptide and 13.6 % are exact matches; at most 21.8 % are
-homologically distant. Exact-match leakage is phylogeny-driven — *Homo sapiens* held out
-against a corpus containing *Mus musculus* reaches 29.4 % exact and 87.8 % any-homology,
-versus < 0.3 % exact for evolutionarily isolated species — whereas homology leakage is
-pervasive regardless of phylogeny, exceeding 67 % of the tryptic peptidome for every
-species (an archaeon held out against eight bacterial/eukaryotic species still reaches
-75.2 %). Exact-peptide-disjoint splitting removes none of this. The homology-distant set is
-depleted of the conserved housekeeping core (spliceosome, RNA polymerase II, cytoskeleton)
-and enriched for fast-evolving, lineage-specific proteins (defensins, filaggrin, AHNAK,
-KI-67; two-proportion tests, BH-FDR < 0.01). I release a homology-decontamination tool that
-regenerates a "distant" evaluation set against any training corpus, the decontaminated
-nine-species peptide lists, and a retraining-free recalibration-and-abstention wrapper for
-de novo confidence scores with an entrapment-verifiable error-control design, so that de
-novo evaluations can report an honest decontaminated accuracy alongside the standard one. A
-companion model-side analysis that re-derives leakage-corrected accuracy and calibration
-for public pretrained de novo models is specified and pre-registered as a planned extension
-(§4.5).
+species (exact match, Levenshtein distance <= 2, or shared 7-mer). Pooled across the nine
+folds (5,212,665 held-out peptides), at least 78.2 % (95 % CI 78.1-78.2 %) have a
+homologous training peptide and 13.6 % are exact matches; at most 21.8 % are homologically
+distant. Exact-match leakage is phylogeny-driven -- human held out against a corpus
+containing mouse reaches 29.4 % exact matches, versus below 0.3 % for evolutionarily
+isolated species -- whereas homology leakage is pervasive regardless of phylogeny,
+exceeding 67 % of the tryptic peptidome for every species. Exact-peptide-disjoint splitting
+removes none of this. The homology-distant set is depleted of the conserved housekeeping
+core and enriched for fast-evolving, lineage-specific proteins. I release a
+homology-decontamination tool, the decontaminated nine-species peptide lists, and a
+retraining-free recalibration-and-abstention wrapper for de novo confidence scores, so that
+de novo evaluations can report an honest decontaminated accuracy alongside the standard
+one.
 
 **Keywords:** de novo peptide sequencing; deep learning; benchmark; data leakage; sequence
 homology; false discovery rate; calibration; entrapment; reproducibility; mass spectrometry
@@ -566,8 +560,3 @@ MassIVE-KB; PRIDE; and the de novo model authors.
     Tools and Methods for Computational Proteomics. *J. Proteome Res.* **2015**, *14* (5),
     2002–2004. DOI: 10.1021/pr501318d.
 
-\newpage
-
-# Supporting Information
-
-*Homology Leakage in Deep De Novo Peptide Sequencing Benchmarks: A Structural Census and a
